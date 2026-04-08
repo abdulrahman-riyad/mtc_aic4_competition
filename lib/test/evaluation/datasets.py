@@ -23,6 +23,9 @@ dataset_dict = dict(
     otb99_lang=DatasetInfo(module=pt % "otb99lang", class_name="OTB99LangDataset", kwargs=dict()),
     tnl2k=DatasetInfo(module=pt % "tnl2k", class_name="TNL2kDataset", kwargs=dict()),
     lasot_lang=DatasetInfo(module=pt % "lasotlang", class_name="LaSOTLangDataset", kwargs=dict()),
+    mtc_train=DatasetInfo(module=pt % "mtc", class_name="MTCDataset", kwargs=dict(split='train')),
+    mtc_val=DatasetInfo(module=pt % "mtc", class_name="MTCDataset", kwargs=dict(split='val')),
+    mtc_public_lb=DatasetInfo(module=pt % "mtc", class_name="MTCDataset", kwargs=dict(split='public_lb')),
 )
 
 

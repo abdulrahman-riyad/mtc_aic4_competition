@@ -3,7 +3,7 @@ from torch.utils.data.distributed import DistributedSampler
 import torch.nn as nn
 
 # datasets related
-from lib.train.dataset import Lasot, Got10k, MSCOCOSeq, ImagenetVID, TrackingNet, Imagenet1k, VastTrack
+from lib.train.dataset import Lasot, Got10k, MSCOCOSeq, ImagenetVID, TrackingNet, Imagenet1k, VastTrack, MTC
 from lib.train.dataset import Lasot_lmdb, Got10k_lmdb, MSCOCOSeq_lmdb, ImagenetVID_lmdb, TrackingNet_lmdb
 from lib.train.dataset import VisEvent, LasHeR, DepthTrack
 from lib.train.dataset import Otb99_lang, Tnl2k, RefCOCOSeq
@@ -42,7 +42,7 @@ def names2datasets(name_list: list, settings, image_loader):
         assert name in ["LASOT", "GOT10K_vottrain", "GOT10K_votval", "GOT10K_train_full",
                         "COCO17", "VID", "TRACKINGNET", "IMAGENET1K",
                         "DepthTrack_train", "DepthTrack_val", "LasHeR_all", "LasHeR_train","LasHeR_val", "VisEvent",
-                        "REFCOCOG", "TNL2K_train", "OTB99_train","VASTTRACK"]
+                        "REFCOCOG", "TNL2K_train", "OTB99_train","VASTTRACK", "MTC_train"]
         if name == "LASOT":
             if settings.use_lmdb:
                 print("Building lasot dataset from lmdb")
@@ -60,6 +60,15 @@ def names2datasets(name_list: list, settings, image_loader):
                                       multi_modal_vision=settings.multi_modal_vision,
                                       multi_modal_language=settings.multi_modal_language,
                                       use_nlp=settings.use_nlp['VASTTRACK']))
+        if name == "MTC_train":
+            datasets.append(MTC(settings.env.mtc_dir,
+                                frames_dir=settings.env.mtc_frames_dir,
+                                metadata_path=settings.env.mtc_metadata_path,
+                                split='train',
+                                image_loader=image_loader,
+                                multi_modal_vision=settings.multi_modal_vision,
+                                multi_modal_language=settings.multi_modal_language,
+                                use_nlp=settings.use_nlp['MTC']))
         if name == "GOT10K_vottrain":
             if settings.use_lmdb:
                 print("Building got10k from lmdb")

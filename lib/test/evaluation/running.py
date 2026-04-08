@@ -22,6 +22,9 @@ def _save_tracker_output(seq: Sequence, tracker: Tracker, output: dict):
         base_results_path = os.path.join(tracker.results_dir, seq.dataset, seq.name)
     else:
         base_results_path = os.path.join(tracker.results_dir, seq.name)
+    base_results_dir = os.path.dirname(base_results_path)
+    if base_results_dir and not os.path.exists(base_results_dir):
+        os.makedirs(base_results_dir, exist_ok=True)
 
     def save_bb(file, data):
         tracked_bb = np.array(data).astype(int)

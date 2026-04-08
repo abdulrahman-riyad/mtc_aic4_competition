@@ -1,10 +1,6 @@
-import os
-import sys
 import argparse
 
-env_path = os.path.join(os.path.dirname(__file__), '../..')
-if env_path not in sys.path:
-    sys.path.append(env_path)
+import _init_paths
 
 from lib.test.evaluation import get_dataset
 from lib.test.evaluation.running import run_dataset

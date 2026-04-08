@@ -1,0 +1,26 @@
+# Core runtime for SUTrack MTC adaptation.
+# Use Python 3.11 if possible, but this also supports Python 3.12.
+
+torch==2.1.2; python_version < "3.12"
+torchvision==0.16.2; python_version < "3.12"
+torchaudio==2.1.2; python_version < "3.12"
+
+torch==2.2.2; python_version >= "3.12"
+torchvision==0.17.2; python_version >= "3.12"
+torchaudio==2.2.2; python_version >= "3.12"
+numpy==1.26.4
+Pillow>=10,<13
+opencv-python
+pandas
+PyYAML
+easydict
+tqdm
+timm==0.5.4
+yacs
+scikit-image
+scipy
+lmdb
+colorama
+ftfy
+regex
+git+https://github.com/openai/CLIP.git

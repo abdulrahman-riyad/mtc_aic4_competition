@@ -18,6 +18,11 @@ class EnvSettings:
         self.got10k_path = ''
         self.lasot_path = ''
         self.trackingnet_path = ''
+        self.mtc_dir = ''
+        self.mtc_frames_dir = ''
+        self.mtc_metadata_path = ''
+        self.mtc_train_split_path = ''
+        self.mtc_val_split_path = ''
         self.davis_dir = ''
         self.youtubevos_dir = ''
 
@@ -72,6 +77,11 @@ class EnvSettings_ITP:
         self.lasot_lmdb_path = os.path.join(data_dir, 'lasot_lmdb')
         self.lasot_extension_subset_path = os.path.join(data_dir, 'lasot_extension_subset')
         self.trackingnet_path = os.path.join(data_dir, 'trackingnet')
+        self.mtc_dir = data_dir
+        self.mtc_frames_dir = os.path.join(data_dir, 'mtc_frames')
+        self.mtc_metadata_path = os.path.join(data_dir, 'metadata', 'dataset_metadata.json')
+        self.mtc_train_split_path = os.path.join(data_dir, 'metadata', 'splits', 'mtc_train_split.txt')
+        self.mtc_val_split_path = os.path.join(data_dir, 'metadata', 'splits', 'mtc_val_split.txt')
         self.tnl2k_path = os.path.join(data_dir, 'tnl2k/test')
         self.davis_dir = ''
         self.youtubevos_dir = ''

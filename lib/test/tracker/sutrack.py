@@ -14,17 +14,25 @@ import numpy as np
 class SUTRACK(BaseTracker):
     def __init__(self, params, dataset_name):
         super(SUTRACK, self).__init__(params)
+        self.device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+        dataset_name_upper = dataset_name.upper()
+        disable_language_branch = dataset_name_upper.startswith('MTC')
+        if disable_language_branch:
+            params.cfg.DATA.MULTI_MODAL_LANGUAGE = False
         network = build_sutrack(params.cfg)
-        network.load_state_dict(torch.load(self.params.checkpoint, map_location='cpu')['net'], strict=True)
+        network.load_state_dict(
+            torch.load(self.params.checkpoint, map_location='cpu')['net'],
+            strict=not disable_language_branch
+        )
         self.cfg = params.cfg
-        self.network = network.cuda()
+        self.network = network.to(self.device)
         self.network.eval()
-        self.preprocessor = Preprocessor()
+        self.preprocessor = Preprocessor(self.device)
         self.state = None
 
         self.fx_sz = self.cfg.TEST.SEARCH_SIZE // self.cfg.MODEL.ENCODER.STRIDE
         if self.cfg.TEST.WINDOW == True: # for window penalty
-            self.output_window = hann2d(torch.tensor([self.fx_sz, self.fx_sz]).long(), centered=True).cuda()
+            self.output_window = hann2d(torch.tensor([self.fx_sz, self.fx_sz]).long(), centered=True).to(self.device)
 
         self.num_template = self.cfg.TEST.NUM_TEMPLATES
 
@@ -32,7 +40,7 @@ class SUTRACK(BaseTracker):
         self.frame_id = 0
 
         # online update settings
-        DATASET_NAME = dataset_name.upper()
+        DATASET_NAME = dataset_name_upper
         if hasattr(self.cfg.TEST.UPDATE_INTERVALS, DATASET_NAME):
             self.update_intervals = self.cfg.TEST.UPDATE_INTERVALS[DATASET_NAME]
         else:
@@ -52,6 +60,8 @@ class SUTRACK(BaseTracker):
             DATASET_NAME = 'LASOT'
         if 'OTB' in DATASET_NAME:
             DATASET_NAME = 'TNL2K'
+        if 'MTC' in DATASET_NAME:
+            DATASET_NAME = 'MTC'
 
         # multi modal vision
         if hasattr(self.cfg.TEST.MULTI_MODAL_VISION, DATASET_NAME):
