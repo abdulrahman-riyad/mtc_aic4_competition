@@ -1,0 +1,23 @@
+{
+  "workspace_dir": "C:\\Users\\youse\\temp\\MTC4\\abdo's repo\\mtc_aic4_competition",
+  "data_dir": "C:\\Users\\youse\\temp\\MTC4\\abdo's repo\\mtc_aic4_competition\\data",
+  "save_dir": "C:\\Users\\youse\\temp\\MTC4\\abdo's repo\\mtc_aic4_competition",
+  "script_name": "sutrack",
+  "config_name": "sutrack_mtc_rtl_b224",
+  "tracker_name": "sutrack",
+  "dataset_name": "mtc_val",
+  "steps": [
+    "train",
+    "plot",
+    "test",
+    "eval",
+    "render"
+  ],
+  "val_ratio": 0.2,
+  "seed": 2026,
+  "train_mode": "single",
+  "nproc_per_node": 1,
+  "threads": 0,
+  "num_gpus": 1,
+  "run_dir": "C:\\Users\\youse\\temp\\MTC4\\abdo's repo\\mtc_aic4_competition\\pipelines\\mtc_rtl\\sutrack_mtc_rtl_b224\\20260409T193315Z"
+}
